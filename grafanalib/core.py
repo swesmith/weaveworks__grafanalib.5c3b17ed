@@ -1820,11 +1820,11 @@ class Dashboard(object):
     uid = attr.ib(default=None)
 
     def _iter_panels(self):
-        for row in self.rows:
+        for row in self.panels:
             for panel in row._iter_panels():
                 yield panel
 
-        for panel in self.panels:
+        for panel in self.rows:
             if hasattr(panel, 'panels'):
                 yield panel
                 for row_panel in panel._iter_panels():
