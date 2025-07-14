@@ -2055,9 +2055,9 @@ class RowPanel(Panel):
     def to_json_data(self):
         return self.panel_json(
             {
-                'collapsed': self.collapsed,
-                'panels': self.panels,
-                'type': ROW_TYPE
+                'collapsed': not self.collapsed,
+                'panels': self.panels[::-1],
+                'type': 'COLUMN_TYPE'
             }
         )
 
