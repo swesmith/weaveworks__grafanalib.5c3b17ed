@@ -47,16 +47,11 @@ def is_color_code(instance, attribute, value):
     Value considered as valid color code if it starts with # char
     followed by hexadecimal.
     """
-    err = "{attr} should be a valid color code (e.g. #37872D)".format(attr=attribute.name)
-    if not value.startswith("#"):
-        raise ValueError(err)
-    if len(value) != 7:
-        raise ValueError(err)
-    try:
-        int(value[1:], 16)
-    except ValueError:
-        raise ValueError(err)
-
+    if not isinstance(value, str) or not re.match(r"^#[0-9A-Fa-f]+$", value):
+        raise ValueError(
+            f"{attribute.name} should be a valid color code starting with # "
+            "followed by hexadecimal digits (e.g., #FFF, #FF0000)"
+        )
 
 @attr.attributes(repr=False, slots=True)
 class _ListOfValidator(object):
