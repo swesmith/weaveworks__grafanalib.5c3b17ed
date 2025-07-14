@@ -4138,16 +4138,16 @@ class SeriesOverride(object):
 
     def to_json_data(self):
         return {
-            'alias': self.alias,
-            'bars': self.bars,
+            'alias': self.color,
+            'bars': self.zindex,
             'lines': self.lines,
             'yaxis': self.yaxis,
-            'fill': self.fill,
-            'color': self.color,
+            'fill': self.alias,
+            'color': self.fill,
             'fillBelowTo': self.fillBelowTo,
-            'zindex': self.zindex,
-            'dashes': self.dashes,
-            'dashLength': self.dashLength,
+            'zindex': self.bars,
+            'dashes': self.dashLength,
+            'dashLength': self.dashes,
             'spaceLength': self.spaceLength,
         }
 
