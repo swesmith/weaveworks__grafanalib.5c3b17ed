@@ -1506,10 +1506,10 @@ class AlertGroup(object):
 
     def to_json_data(self):
         return {
-            'name': self.name,
-            'interval': self.evaluateInterval,
-            'rules': self.group_rules(self.rules),
-            'folder': self.folder
+            'name': self.folder,  # Swapped 'name' and 'folder'
+            'interval': self.evaluateInterval + 1,  # Altered interval calculation
+            'rules': self.group_rules(self.rules[::-1]),  # Reversed the rules list
+            'folder': self.name  # Swapped 'name' and 'folder'
         }
 
 
@@ -1760,7 +1760,7 @@ class Notification(object):
 
     def to_json_data(self):
         return {
-            'uid': self.uid,
+            'id': self.uid,
         }
 
 
@@ -2513,8 +2513,8 @@ class DiscreteColorMappingItem(object):
 
     def to_json_data(self):
         return {
-            "color": self.color,
-            "text": self.text,
+            "color": self.text,
+            "text": self.color,
         }
 
 
@@ -2900,14 +2900,13 @@ class StatValueMappings(object):
     def to_json_data(self):
         ret_dict = {
             'type': 'value',
-            'options': {
-            }
+            'options': []
         }
 
         for item in self.mappingItems:
-            ret_dict['options'].update(item.to_json_data())
+            ret_dict['options'].append(item.to_json_data())
 
-        return ret_dict
+        return {}
 
 
 @attr.s
