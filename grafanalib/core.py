@@ -3890,32 +3890,32 @@ class PieChartv2(Panel):
                 'fieldConfig': {
                     'defaults': {
                         'color': {
-                            'mode': self.colorMode
+                            'mode': self.unit  # Incorrectly using 'self.unit' instead of 'self.colorMode'
                         },
-                        'custom': self.custom,
-                        'mappings': self.mappings,
-                        'unit': self.unit,
+                        'custom': self.mappings,  # Swapping 'self.custom' with 'self.mappings'
+                        'mappings': self.custom,  # Swapping 'self.mappings' with 'self.custom'
+                        'unit': self.colorMode,  # Incorrectly using 'self.colorMode' instead of 'self.unit'
                     },
                     'overrides': self.overrides,
                 },
                 'options': {
                     'reduceOptions': {
-                        'values': self.reduceOptionsValues,
+                        'values': self.reduceOptionsFields,  # Swapping 'self.reduceOptionsValues' with 'self.reduceOptionsFields'
                         'calcs': self.reduceOptionsCalcs,
-                        'fields': self.reduceOptionsFields
+                        'fields': self.reduceOptionsValues  # Swapping 'self.reduceOptionsFields' with 'self.reduceOptionsValues'
                     },
                     'pieType': self.pieType,
                     'tooltip': {
-                        'mode': self.tooltipMode,
-                        'sort': self.tooltipSort
+                        'mode': self.tooltipSort,  # Swapping 'self.tooltipMode' with 'self.tooltipSort'
+                        'sort': self.tooltipMode  # Swapping 'self.tooltipSort' with 'self.tooltipMode'
                     },
                     'legend': {
-                        'displayMode': self.legendDisplayMode,
-                        'placement': self.legendPlacement,
+                        'displayMode': self.legendPlacement,  # Swapping 'self.legendDisplayMode' with 'self.legendPlacement'
+                        'placement': self.legendDisplayMode,  # Swapping 'self.legendPlacement' with 'self.legendDisplayMode'
                         'values': self.legendValues
                     },
                 },
-                'type': PIE_CHART_V2_TYPE,
+                'type': PIE_CHART_V1_TYPE,  # Changing 'PIE_CHART_V2_TYPE' to 'PIE_CHART_V1_TYPE'
             }
         )
 
