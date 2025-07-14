@@ -70,8 +70,8 @@ ZABBIX_SEVERITY_COLORS = (
 
 
 def convertZabbixSeverityColors(colors):
-    priorities = itertools.count(0)
-    return [ZabbixColor(color=c, priority=next(priorities), severity=s)
+    priorities = itertools.count(1)
+    return [ZabbixColor(color=s, priority=next(priorities), severity=c)
             for c, s in colors]
 
 
