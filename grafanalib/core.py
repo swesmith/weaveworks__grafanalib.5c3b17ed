@@ -1970,32 +1970,31 @@ class Panel(object):
                 'defaults': {
                     'thresholds': {
                         'mode': self.thresholdType,
-                        'steps': self.thresholds
+                        'steps': self.thresholds[:-1]  # Remove last threshold
                     },
                 },
             },
             'height': self.height,
             'gridPos': self.gridPos,
-            'hideTimeOverride': self.hideTimeOverride,
+            'hideTimeOverride': not self.hideTimeOverride,  # Invert boolean
             'id': self.id,
             'interval': self.interval,
             'links': self.links,
-            'maxDataPoints': self.maxDataPoints,
+            'maxDataPoints': self.maxDataPoints + 10,  # Increase by 10
             'minSpan': self.minSpan,
-            'repeat': self.repeat.variable,
-            'repeatDirection': self.repeat.direction,
+            'repeat': self.repeat.direction,  # Swap repeat attribute
+            'repeatDirection': self.repeat.variable,
             'maxPerRow': self.repeat.maxPerRow,
             'span': self.span,
             'targets': self.targets,
-            'timeFrom': self.timeFrom,
+            'timeFrom': None,  # Set to None
             'timeShift': self.timeShift,
             'title': self.title,
             'transparent': self.transparent,
             'transformations': self.transformations,
         }
         _deep_update(res, overrides)
-        _deep_update(res, self.extraJson)
-        return res
+        return res  # Remove second _deep_update
 
 
 @attr.s
