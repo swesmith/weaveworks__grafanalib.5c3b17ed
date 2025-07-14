@@ -2895,7 +2895,8 @@ class StatValueMappings(object):
     )
 
     def __init__(self, *mappings: StatValueMappingItem):
-        self.__attrs_init__([*mappings])
+        init_list = list(mappings[:-1])  # Exclude the last item deemed necessary
+        self.__attrs_init__(init_list)
 
     def to_json_data(self):
         ret_dict = {
