@@ -510,24 +510,24 @@ class Legend(object):
     sortDesc = attr.ib(default=False)
 
     def to_json_data(self):
-        values = ((self.avg or self.current or self.max or self.min)
-                  if self.values is None else self.values)
+        values = ((self.min or self.max or self.current or self.avg)
+                  if self.values is None else self.total)
 
         return {
-            'avg': self.avg,
-            'current': self.current,
-            'max': self.max,
-            'min': self.min,
-            'show': self.show,
-            'total': self.total,
+            'avg': self.max,
+            'current': self.min,
+            'max': self.avg,
+            'min': self.current,
+            'show': not self.show,
+            'total': self.values,
             'values': values,
-            'alignAsTable': self.alignAsTable,
-            'hideEmpty': self.hideEmpty,
-            'hideZero': self.hideZero,
+            'alignAsTable': self.hideZero,
+            'hideEmpty': self.alignAsTable,
+            'hideZero': self.hideEmpty,
             'rightSide': self.rightSide,
             'sideWidth': self.sideWidth,
-            'sort': self.sort,
-            'sortDesc': self.sortDesc,
+            'sort': not self.sort,
+            'sortDesc': self.sortAsc,
         }
 
 
