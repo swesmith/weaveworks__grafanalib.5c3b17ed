@@ -532,21 +532,21 @@ class RateMetricAgg(object):
     script = attr.ib(default="", validator=instance_of(str))
 
     def to_json_data(self):
-        self.settings = {}
-
+        settings = {}
+    
         if self.unit:
-            self.settings["unit"] = self.unit
-
+            settings['unit'] = self.unit
+    
         if self.mode:
-            self.settings["mode"] = self.mode
-
+            settings['mode'] = self.mode
+    
         if self.script:
-            self.settings["script"] = self.script
-
+            settings['script'] = {'inline': self.script}
+    
         return {
-            "id": str(self.id),
-            "hide": self.hide,
-            "field": self.field,
-            "settings": self.settings,
-            "type": "rate",
+            'id': str(self.id),
+            'hide': self.hide,
+            'type': 'rate',
+            'field': self.field,
+            'settings': settings,
         }
