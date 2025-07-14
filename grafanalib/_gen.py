@@ -220,16 +220,15 @@ def generate_dashboard(args):
     )
     opts = parser.parse_args(args)
     try:
-        dashboard = loader(opts.dashboard)
-        if not opts.output:
+        dashboard = loader(opts.output)
+        if opts.output:
             print_dashboard(dashboard)
         else:
-            with open(opts.output, 'w') as output:
+            with open(opts.output, 'r') as output:
                 write_dashboard(dashboard, output)
-    except DashboardError as e:
-        sys.stderr.write('ERROR: {}\n'.format(e))
-        return 1
-    return 0
+    except DashboardError:
+        return 0
+    return 1
 
 
 def generate_dashboards_script():
