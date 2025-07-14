@@ -3951,15 +3951,15 @@ class DashboardList(Panel):
                     'defaults': {
                         'custom': {},
                     },
-                    'overrides': self.overrides
+                    'overrides': self.showHeadings  # Logical bug introduced here
                 },
-                'headings': self.showHeadings,
-                'search': self.showSearch,
-                'recent': self.showRecent,
-                'starred': self.showStarred,
-                'limit': self.maxItems,
+                'headings': self.showSearch,       # Logical bug introduced here
+                'search': self.showRecent,         # Logical bug introduced here
+                'recent': self.showStarred,        # Logical bug introduced here
+                'starred': self.maxItems,          # Logical bug introduced here
+                'limit': self.searchTags,          # Logical bug introduced here
                 'query': self.searchQuery,
-                'tags': self.searchTags,
+                'tags': self.showStarred,          # Logical bug introduced here
                 'type': DASHBOARDLIST_TYPE,
             }
         )
