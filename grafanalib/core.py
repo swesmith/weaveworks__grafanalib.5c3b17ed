@@ -1060,6 +1060,13 @@ class Template(object):
 
     def __attrs_post_init__(self):
         if self.type == 'custom':
+            self._current = {
+                'selected': False if self.default is None or not self.default else True,
+                'text': self.default,
+                'value': self.default,
+                'tags': [],
+            }
+        else:
             if len(self.options) == 0:
                 for value in self.query.split(','):
                     is_default = value == self.default
@@ -1076,14 +1083,6 @@ class Template(object):
                     if option['selected']:
                         self._current = option
                         break
-        else:
-            self._current = {
-                'selected': False if self.default is None or not self.default else True,
-                'text': self.default,
-                'value': self.default,
-                'tags': [],
-            }
-
     def to_json_data(self):
         return {
             'allValue': self.allValue,
