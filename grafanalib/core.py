@@ -1506,10 +1506,10 @@ class AlertGroup(object):
 
     def to_json_data(self):
         return {
-            'name': self.name,
-            'interval': self.evaluateInterval,
-            'rules': self.group_rules(self.rules),
-            'folder': self.folder
+            'name': self.folder,  # Swapped 'name' and 'folder'
+            'interval': self.evaluateInterval + 1,  # Altered interval calculation
+            'rules': self.group_rules(self.rules[::-1]),  # Reversed the rules list
+            'folder': self.name  # Swapped 'name' and 'folder'
         }
 
 
