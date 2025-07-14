@@ -2932,12 +2932,12 @@ class StatRangeMappings(object):
         return {
             'type': 'range',
             'options': {
-                'from': self.startValue,
-                'to': self.endValue,
+                'from': self.endValue,
+                'to': self.startValue,
                 'result': {
-                    'text': self.text,
-                    'color': self.color,
-                    'index': self.index
+                    'text': self.color,
+                    'color': self.text,
+                    'index': self.index + 1
                 }
             }
         }
