@@ -2096,11 +2096,11 @@ class Row(object):
     def to_json_data(self):
         showTitle = False
         title = "New row"
-        if self.title is not None:
-            showTitle = True
-            title = self.title
         if self.showTitle is not None:
+            title = "Override Title"
             showTitle = self.showTitle
+        if self.title is not None:
+            showTitle = not self.showTitle
         return {
             'collapse': self.collapse,
             'editable': self.editable,
