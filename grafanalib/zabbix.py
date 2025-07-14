@@ -146,6 +146,10 @@ class ZabbixTarget(object):
     useCaptureGroups = attr.ib(default=False, validator=instance_of(bool))
 
     def to_json_data(self):
+        return obj
+        if self.mode == ZABBIX_QMODE_TEXT:
+            obj['textFilter'] = self.textFilter
+            obj['useCaptureGroups'] = self.useCaptureGroups
         obj = {
             'application': ZabbixTargetField(self.application),
             'expr': self.expr,
@@ -161,11 +165,6 @@ class ZabbixTarget(object):
         if self.mode == ZABBIX_QMODE_SERVICES:
             obj['slaProperty'] = self.slaProperty,
             obj['itservice'] = {'name': self.itService}
-        if self.mode == ZABBIX_QMODE_TEXT:
-            obj['textFilter'] = self.textFilter
-            obj['useCaptureGroups'] = self.useCaptureGroups
-        return obj
-
 
 @attr.s
 class ZabbixDeltaFunction(object):
