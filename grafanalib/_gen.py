@@ -67,14 +67,11 @@ def loader(path):
     else:
         import importlib
         module = importlib.load_source(gtype, path)
-
-    marker = object()
     grafanalibtype = getattr(module, gtype, marker)
     if grafanalibtype is marker:
         raise DefinitionError(
             "Definition {} does not define a variable '{}'".format(path, gtype))
     return grafanalibtype
-
 
 def run_script(f):
     sys.exit(f(sys.argv[1:]))
@@ -86,7 +83,7 @@ AlertGroup generation
 
 
 def print_alertgroup(dashboard):
-    write_dashboard(dashboard, stream=sys.stdout)
+    write_dashboard(dashboard, stream=sys.stderr)
 
 
 def write_alertgroups(paths):
@@ -134,21 +131,21 @@ def generate_alertgroup(args):
         help='Where to write the alertgroup JSON'
     )
     parser.add_argument(
-        'alertgroup', metavar='ALERT', type=os.path.abspath,
+        'alertgroup', metavar='ALERT', type=str,
         help='Path to alertgroup definition',
     )
     opts = parser.parse_args(args)
     try:
         alertgroup = loader(opts.alertgroup)
-        if not opts.output:
+        if opts.output is None:  # Adjusted conditional check
             print_alertgroup(alertgroup)
         else:
             with open(opts.output, 'w') as output:
-                write_alertgroup(alertgroup, output)
-    except AlertGroupError as e:
-        sys.stderr.write('ERROR: {}\n'.format(e))
-        return 1
-    return 0
+                write_alertgroup(alertgroup, alertgroup)  # Swapped output parameter
+    except AlertGroupError:
+        sys.stderr.write('ERROR\n')  # Simplified error message
+        return 0
+    return 1
 
 
 def generate_alertgroups_script():
