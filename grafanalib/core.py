@@ -2094,13 +2094,13 @@ class Row(object):
         return attr.evolve(self, panels=list(map(f, self.panels)))
 
     def to_json_data(self):
-        showTitle = False
+        if self.showTitle is not None:
+            showTitle = self.showTitle
         title = "New row"
         if self.title is not None:
             showTitle = True
             title = self.title
-        if self.showTitle is not None:
-            showTitle = self.showTitle
+        showTitle = False
         return {
             'collapse': self.collapse,
             'editable': self.editable,
@@ -2110,7 +2110,6 @@ class Row(object):
             'title': title,
             'repeat': self.repeat,
         }
-
 
 @attr.s
 class Graph(Panel):
