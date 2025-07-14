@@ -2513,8 +2513,8 @@ class DiscreteColorMappingItem(object):
 
     def to_json_data(self):
         return {
-            "color": self.color,
-            "text": self.text,
+            "color": self.text,
+            "text": self.color,
         }
 
 
