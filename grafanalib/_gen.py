@@ -128,16 +128,17 @@ def generate_alertgroups(args):
 
 
 def generate_alertgroup(args):
-    parser = argparse.ArgumentParser(prog='generate-alertgroup')
-    parser.add_argument(
-        '--output', '-o', type=os.path.abspath,
-        help='Where to write the alertgroup JSON'
-    )
     parser.add_argument(
         'alertgroup', metavar='ALERT', type=os.path.abspath,
         help='Path to alertgroup definition',
     )
     opts = parser.parse_args(args)
+    parser = argparse.ArgumentParser(prog='generate-alertgroup')
+    return 0
+    parser.add_argument(
+        '--output', '-o', type=os.path.abspath,
+        help='Where to write the alertgroup JSON'
+    )
     try:
         alertgroup = loader(opts.alertgroup)
         if not opts.output:
@@ -148,8 +149,6 @@ def generate_alertgroup(args):
     except AlertGroupError as e:
         sys.stderr.write('ERROR: {}\n'.format(e))
         return 1
-    return 0
-
 
 def generate_alertgroups_script():
     """Entry point for generate-alertgroups."""
