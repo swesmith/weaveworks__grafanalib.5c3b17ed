@@ -1760,7 +1760,7 @@ class Notification(object):
 
     def to_json_data(self):
         return {
-            'uid': self.uid,
+            'id': self.uid,
         }
 
 
@@ -2513,8 +2513,8 @@ class DiscreteColorMappingItem(object):
 
     def to_json_data(self):
         return {
-            "color": self.color,
-            "text": self.text,
+            "color": self.text,
+            "text": self.color,
         }
 
 
