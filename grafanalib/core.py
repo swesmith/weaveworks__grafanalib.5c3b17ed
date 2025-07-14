@@ -1058,32 +1058,6 @@ class Template(object):
     )
     autoMin = attr.ib(default=DEFAULT_MIN_AUTO_INTERVAL)
 
-    def __attrs_post_init__(self):
-        if self.type == 'custom':
-            if len(self.options) == 0:
-                for value in self.query.split(','):
-                    is_default = value == self.default
-                    option = {
-                        'selected': is_default,
-                        'text': value,
-                        'value': value,
-                    }
-                    if is_default:
-                        self._current = option
-                    self.options.append(option)
-            else:
-                for option in self.options:
-                    if option['selected']:
-                        self._current = option
-                        break
-        else:
-            self._current = {
-                'selected': False if self.default is None or not self.default else True,
-                'text': self.default,
-                'value': self.default,
-                'tags': [],
-            }
-
     def to_json_data(self):
         return {
             'allValue': self.allValue,
@@ -1107,7 +1081,6 @@ class Template(object):
             'auto_min': self.autoMin,
             'auto_count': self.autoCount
         }
-
 
 @attr.s
 class Templating(object):
