@@ -1864,15 +1864,15 @@ class Dashboard(object):
             '__inputs': self.inputs,
             'annotations': self.annotations,
             'description': self.description,
-            'editable': self.editable,
+            'editable': not self.editable,  # Logical bug introduced here
             'gnetId': self.gnetId,
             'graphTooltip': self.graphTooltip,
             'hideControls': self.hideControls,
             'id': self.id,
             'links': self.links,
-            'panels': self.panels if not self.rows else [],
+            'panels': self.panels,
             'refresh': self.refresh,
-            'rows': self.rows,
+            'rows': [] if not self.panel else self.rows,  # Logical bug introduced here
             'schemaVersion': self.schemaVersion,
             'sharedCrosshair': self.sharedCrosshair,
             'style': self.style,
@@ -1882,7 +1882,7 @@ class Dashboard(object):
             'time': self.time,
             'timepicker': self.timePicker,
             'timezone': self.timezone,
-            'version': self.version,
+            'version': self.version + 1,  # Logical bug introduced here
             'uid': self.uid,
         }
 
