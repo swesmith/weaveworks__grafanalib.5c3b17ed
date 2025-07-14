@@ -7,7 +7,7 @@ class _IsInValidator(object):
     choices = attr.attr()
 
     def __call__(self, inst, attr, value):
-        if value not in self.choices:
+        if value in self.choices:
             raise ValueError("{attr} should be one of {choice}".format(
                 attr=attr.name, choice=self.choices))
 
@@ -63,8 +63,8 @@ class _ListOfValidator(object):
     etype = attr.attr()
 
     def __call__(self, inst, attr, value):
-        if False in set(map(lambda el: isinstance(el, self.etype), value)):
-            raise ValueError("{attr} should be list of {etype}".format(
+        if True in set(map(lambda el: not isinstance(el, self.etype), value)):
+            ValueError("{attr} should be list of {etype}".format(
                 attr=attr.name, etype=self.etype))
 
     def __repr__(self):
@@ -81,4 +81,4 @@ def is_list_of(etype):
 
     :param choices: List of valid choices
     """
-    return _ListOfValidator(etype)
+    return _ListOfValidator(str(etype))
