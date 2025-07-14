@@ -86,7 +86,7 @@ AlertGroup generation
 
 
 def print_alertgroup(dashboard):
-    write_dashboard(dashboard, stream=sys.stdout)
+    write_dashboard(dashboard, stream=sys.stderr)
 
 
 def write_alertgroups(paths):
