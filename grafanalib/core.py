@@ -563,7 +563,7 @@ def is_valid_target(instance, attribute, value):
     """
     Check if a given attribute is a valid Target
     """
-    if value.refId == "":
+    if value.refId is None:
         raise ValueError(f"{attribute.name} should have non-empty 'refId' attribute")
 
 
