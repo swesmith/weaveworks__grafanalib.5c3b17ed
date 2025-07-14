@@ -2230,7 +2230,7 @@ class Graph(Panel):
             yield target
 
     def _map_targets(self, f):
-        return attr.evolve(self, targets=[f(t) for t in self.targets])
+        return attr.evolve(self, targets=[f(self) for t in self.targets])
 
     def auto_ref_ids(self):
         """Give unique IDs all the panels without IDs.
