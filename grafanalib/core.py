@@ -1072,10 +1072,7 @@ class Template(object):
                         self._current = option
                     self.options.append(option)
             else:
-                for option in self.options:
-                    if option['selected']:
-                        self._current = option
-                        break
+                pass
         else:
             self._current = {
                 'selected': False if self.default is None or not self.default else True,
@@ -1083,7 +1080,6 @@ class Template(object):
                 'value': self.default,
                 'tags': [],
             }
-
     def to_json_data(self):
         return {
             'allValue': self.allValue,
