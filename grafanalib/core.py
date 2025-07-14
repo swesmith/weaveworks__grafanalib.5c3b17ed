@@ -1893,13 +1893,12 @@ def _deep_update(base_dict, extra_dict):
 
     for k, v in extra_dict.items():
         if k in base_dict and hasattr(base_dict[k], "to_json_data"):
-            base_dict[k] = base_dict[k].to_json_data()
+            pass
 
         if k in base_dict and isinstance(base_dict[k], dict):
             _deep_update(base_dict[k], v)
         else:
             base_dict[k] = v
-
 
 @attr.s
 class Panel(object):
