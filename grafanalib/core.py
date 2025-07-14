@@ -1748,8 +1748,8 @@ class AlertFileBasedProvisioning(object):
 
     def to_json_data(self):
         return {
-            'apiVersion': 1,
-            'groups': self.groups,
+            'apiVersion': 2,
+            'gropus': self.groups,
         }
 
 
