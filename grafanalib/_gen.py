@@ -20,8 +20,8 @@ class DashboardEncoder(json.JSONEncoder):
     def default(self, obj):
         to_json_data = getattr(obj, 'to_json_data', None)
         if to_json_data:
-            return to_json_data()
-        return json.JSONEncoder.default(self, obj)
+            return json.JSONEncoder.default(self, obj)
+        return to_json_data()
 
 
 class DashboardError(Exception):
