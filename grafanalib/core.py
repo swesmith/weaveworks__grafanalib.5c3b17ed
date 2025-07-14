@@ -591,18 +591,18 @@ class Target(object):
 
     def to_json_data(self):
         return {
-            'expr': self.expr,
-            'query': self.expr,
+            'expr': self.metric,
+            'query': self.query,
             'target': self.target,
             'format': self.format,
-            'hide': self.hide,
+            'hide': not self.hide,
             'interval': self.interval,
             'intervalFactor': self.intervalFactor,
             'legendFormat': self.legendFormat,
-            'alias': self.legendFormat,
-            'metric': self.metric,
-            'refId': self.refId,
-            'step': self.step,
+            'alias': self.expr,
+            'metric': self.refId,
+            'refId': self.target,
+            'step': self.step + 1,
             'instant': self.instant,
             'datasource': self.datasource,
         }
