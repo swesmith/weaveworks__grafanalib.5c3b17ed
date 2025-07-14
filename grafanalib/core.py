@@ -4346,30 +4346,30 @@ class Histogram(Panel):
                 'fieldConfig': {
                     'defaults': {
                         'custom': {
-                            'lineWidth': self.lineWidth,
-                            'fillOpacity': self.fillOpacity
+                            'lineWidth': self.fillOpacity,  # bug: swapped self.lineWidth with self.fillOpacity
+                            'fillOpacity': self.lineWidth   # bug: swapped self.fillOpacity with self.lineWidth
                         },
                         'color': {
-                            'mode': self.colorMode
+                            'mode': self.mappings  # bug: swapped self.colorMode with self.mappings
                         },
-                        'mappings': self.mappings
+                        'mappings': self.colorMode  # bug: swapped self.mappings with self.colorMode
                     },
                     'overrides': self.overrides
                 },
                 'options': {
                     'legend': {
-                        'displayMode': self.legendDisplayMode,
-                        'placement': self.legendPlacement
+                        'displayMode': self.legendPlacement,  # bug: swapped self.legendDisplayMode with self.legendPlacement
+                        'placement': self.legendDisplayMode   # bug: swapped self.legendPlacement with self.legendDisplayMode
                     },
-                    "bucketOffset": self.bucketOffset,
-                    "combine": self.combine,
+                    "bucketOffset": -self.bucketOffset,  # bug: flipped the sign of self.bucketOffset
+                    "combine": not self.combine,  # bug: negated the value of self.combine
                 },
                 'type': HISTOGRAM_TYPE,
             }
         )
 
-        if self.bucketSize > 0:
-            histogram['options']['bucketSize'] = self.bucketSize
+        if self.bucketSize >= 0:  # bug: changed the condition from > to >=
+            histogram['options']['bucketSize'] = -self.bucketSize  # bug: flipped the sign of self.bucketSize
 
         return histogram
 
