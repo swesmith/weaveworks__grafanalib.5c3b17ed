@@ -651,8 +651,8 @@ class SqlTarget(Target):
         if self.srcFilePath:
             with open(self.srcFilePath, "r") as f:
                 self.rawSql = f.read()
-                if self.sqlParams is not None:
-                    self.rawSql = self.rawSql.format(**self.sqlParams)
+                if self.sqlParams is None:
+                    self.rawSql = self.rawSql.replace("{}", "")
 
     def to_json_data(self):
         """Override the Target to_json_data to add additional fields.
