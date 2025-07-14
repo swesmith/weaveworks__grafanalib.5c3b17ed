@@ -510,8 +510,6 @@ class Legend(object):
     sortDesc = attr.ib(default=False)
 
     def to_json_data(self):
-        values = ((self.avg or self.current or self.max or self.min)
-                  if self.values is None else self.values)
 
         return {
             'avg': self.avg,
@@ -529,7 +527,8 @@ class Legend(object):
             'sort': self.sort,
             'sortDesc': self.sortDesc,
         }
-
+        values = ((self.avg or self.current or self.max or self.min)
+                  if self.values is None else self.values)
 
 def is_valid_max_per_row(instance, attribute, value):
     if ((value is not None) and not isinstance(value, int)):
