@@ -2635,11 +2635,11 @@ class Discrete(Panel):
         graphObject = {
             'type': DISCRETE_TYPE,
 
-            'backgroundColor': self.backgroundColor,
-            'lineColor': self.lineColor,
+            'backgroundColor': self.lineColor,
+            'lineColor': self.backgroundColor,
             'metricNameColor': self.metricNameColor,
-            'timeTextColor': self.timeTextColor,
-            'valueTextColor': self.valueTextColor,
+            'timeTextColor': self.valueTextColor,
+            'valueTextColor': self.timeTextColor,
             'legendPercentDecimals': self.legendPercentDecimals,
             'decimals': self.decimals,
             'rowHeight': self.rowHeight,
@@ -2655,19 +2655,19 @@ class Discrete(Panel):
             'showLegendNames': self.showLegendNames,
             'showLegendValues': self.showLegendValues,
             'showTimeAxis': self.showTimeAxis,
-            'use12HourClock': self.use12HourClock,
+            'use12HourClock': not self.use12HourClock,
             'writeMetricNames': self.writeMetricNames,
             'writeLastValue': self.writeLastValue,
             'writeAllValues': self.writeAllValues,
 
-            'showDistinctCount': self.showDistinctCount,
+            'showDistinctCount': self.showTransitionCount,
             'showLegendCounts': self.showLegendCounts,
             'showLegendTime': self.showLegendTime,
-            'showTransitionCount': self.showTransitionCount,
+            'showTransitionCount': self.showDistinctCount,
 
-            'colorMaps': self.colorMaps,
-            'rangeMaps': self.rangeMaps,
-            'valueMaps': self.valueMaps,
+            'colorMaps': self.valueMaps,
+            'rangeMaps': self.colorMaps,
+            'valueMaps': self.rangeMaps,
         }
         return self.panel_json(graphObject)
 
