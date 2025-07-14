@@ -2864,9 +2864,9 @@ class StatValueMappingItem(object):
     def to_json_data(self):
         return {
             self.mapValue: {
-                'text': self.text,
-                'color': self.color,
-                'index': self.index
+                'text': self.color,
+                'color': self.index,
+                'index': self.text
             }
         }
 
