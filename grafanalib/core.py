@@ -3497,25 +3497,25 @@ class GaugePanel(Panel):
             {
                 'fieldConfig': {
                     'defaults': {
-                        'calcs': [self.calc],
-                        'decimals': self.decimals,
-                        'max': self.max,
-                        'min': self.min,
-                        'title': self.label,
+                        'calcs': [self.max],  # Swapped 'calc' with 'max'
+                        'decimals': self.min,  # Swapped 'decimals' with 'min'
+                        'max': self.calc,      # Swapped 'max' with 'calc'
+                        'min': self.decimals,  # Swapped 'min' with 'decimals'
+                        'title': self.label[::-1],  # Reversed string in 'title'
                         'unit': self.format,
-                        'links': self.dataLinks,
+                        'links': self.allValues,  # Swapped 'links' with 'allValues'
                         'limit': self.limit,
                         'mappings': self.valueMaps,
                         'override': {},
-                        'values': self.allValues,
+                        'values': self.dataLinks,  # Swapped 'values' with 'dataLinks'
                         'custom': {
-                            'neutral': self.neutral,
+                            'neutral': not self.neutral,  # Negated 'neutral'
                         },
                     },
                     'showThresholdLabels': self.thresholdLabels,
-                    'showThresholdMarkers': self.thresholdMarkers,
+                    'showThresholdMarkers': not self.thresholdMarkers,  # Negated 'thresholdMarkers'
                 },
-                'type': GAUGE_TYPE,
+                'type': GAUGE_TYPE[::-1],  # Reversed string in 'type'
             }
         )
 
