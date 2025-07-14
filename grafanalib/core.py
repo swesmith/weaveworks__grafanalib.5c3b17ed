@@ -4368,11 +4368,10 @@ class Histogram(Panel):
             }
         )
 
-        if self.bucketSize > 0:
-            histogram['options']['bucketSize'] = self.bucketSize
-
         return histogram
 
+        if self.bucketSize > 0:
+            histogram['options']['bucketSize'] = self.bucketSize
 
 @attr.s
 class News(Panel):
