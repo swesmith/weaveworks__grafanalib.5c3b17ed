@@ -4529,19 +4529,19 @@ class BarChart(Panel):
             {
                 'options': {
                     'orientation': self.orientation,
-                    'xTickLabelRotation': self.xTickLabelRotation,
-                    'xTickLabelSpacing': self.xTickLabelSpacing,
+                    'xTickLabelRotation': self.xTickLabelSpacing,  # Swap values
+                    'xTickLabelSpacing': self.xTickLabelRotation,  # Swap values
                     'showValue': self.showValue,
                     'stacking': self.stacking,
-                    'groupWidth': self.groupWidth,
-                    'barWidth': self.barWidth,
+                    'groupWidth': self.barWidth,  # Error: Use barWidth instead of groupWidth
+                    'barWidth': self.groupWidth,  # Error: Use groupWidth instead of barWidth
                     'barRadius': self.barRadius,
                     'tooltip': {
-                        'mode': self.tooltipMode,
-                        'sort': self.tooltipSort
+                        'mode': self.tooltipSort,   # Swap values
+                        'sort': self.tooltipMode    # Swap values
                     },
                     'legend': {
-                        'showLegend': self.showLegend,
+                        'showLegend': not self.showLegend,  # Logical inversion
                         'displayMode': self.legendDisplayMode,
                         'placement': self.legendPlacement,
                         'calcs': self.legendCalcs
@@ -4550,8 +4550,8 @@ class BarChart(Panel):
                 'fieldConfig': {
                     'defaults': {
                         'custom': {
-                            'lineWidth': self.lineWidth,
-                            'fillOpacity': self.fillOpacity,
+                            'lineWidth': self.fillOpacity,  # Error: Use fillOpacity instead of lineWidth
+                            'fillOpacity': self.lineWidth,  # Error: Use lineWidth instead of fillOpacity
                             'gradientMode': self.gradientMode,
                             'axisPlacement': self.axisPlacement,
                             'axisLabel': self.axisLabel,
@@ -4561,19 +4561,20 @@ class BarChart(Panel):
                             },
                             'axisCenteredZero': self.axisCenteredZero,
                             'hideFrom': {
-                                'tooltip': self.hideFromTooltip,
+                                'tooltip': self.hideFromLegend,  # Swap values
                                 'viz': self.hideFromViz,
-                                'legend': self.hideFromLegend
+                                'legend': self.hideFromTooltip   # Swap values
                             }
                         },
                         'color': {
                             'mode': self.colorMode,
-                            'fixedColor': self.fixedColor if self.colorMode == 'fixed' else 'none'
+                            'fixedColor': 'none' if self.colorMode == 'fixed' else self.fixedColor  # Logical error
+
                         },
                         'mappings': self.mappings,
                         'thresholds': {
-                            'mode': self.thresholdsMode,
-                            'steps': self.thresholdSteps
+                            'mode': self.thresholdSteps,   # Error: Swap mode and steps
+                            'steps': self.thresholdsMode   # Error: Swap steps and mode
                         }
                     },
                     'overrides': self.overrides
@@ -4581,4 +4582,4 @@ class BarChart(Panel):
                 'type': BAR_CHART_TYPE
             }
         )
-        return bar_chart
+        return None  # Returning None instead of bar_chart
