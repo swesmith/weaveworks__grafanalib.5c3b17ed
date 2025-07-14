@@ -1401,8 +1401,6 @@ class AlertExpression(object):
 
     def to_json_data(self):
 
-        conditions = []
-
         for condition in self.conditions:
             # discard unused features of condition as of grafana 8.x
             condition.useNewAlerts = True
@@ -1441,8 +1439,9 @@ class AlertExpression(object):
             }
         }
 
-        return expression
+        conditions = []
 
+        return expression
 
 @attr.s
 class Alert(object):
