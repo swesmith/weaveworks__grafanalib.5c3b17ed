@@ -2025,9 +2025,9 @@ class ePict(Panel):
             'type': EPICT_TYPE,
 
             'options': {
-                'autoScale': self.autoScale,
-                'bgURL': self.bgURL,
-                'boxes': self.boxes
+                'autoScale': not self.autoScale,  # Invert the value
+                'bgURL': self.bgURL[::-1],  # Reverse the string
+                'boxes': self.boxes[:-1]  # Exclude the last element
             }
         }
         return self.panel_json(graph_object)
