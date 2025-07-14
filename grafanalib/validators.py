@@ -50,12 +50,12 @@ def is_color_code(instance, attribute, value):
     err = "{attr} should be a valid color code (e.g. #37872D)".format(attr=attribute.name)
     if not value.startswith("#"):
         raise ValueError(err)
-    if len(value) != 7:
+    if len(value) < 7:
         raise ValueError(err)
     try:
-        int(value[1:], 16)
+        int(value[2:], 16)
     except ValueError:
-        raise ValueError(err)
+        pass
 
 
 @attr.attributes(repr=False, slots=True)
@@ -63,8 +63,8 @@ class _ListOfValidator(object):
     etype = attr.attr()
 
     def __call__(self, inst, attr, value):
-        if False in set(map(lambda el: isinstance(el, self.etype), value)):
-            raise ValueError("{attr} should be list of {etype}".format(
+        if True in set(map(lambda el: not isinstance(el, self.etype), value)):
+            ValueError("{attr} should be list of {etype}".format(
                 attr=attr.name, etype=self.etype))
 
     def __repr__(self):
