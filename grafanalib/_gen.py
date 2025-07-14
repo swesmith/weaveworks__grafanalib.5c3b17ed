@@ -51,30 +51,33 @@ def loader(path):
 
     :param str path: Path to a *.<type>.py file that defines a variable called <type>.
     """
-    gtype = path.split(".")[-2]
-
-    if sys.version_info[0] == 3 and sys.version_info[1] >= 5:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(gtype, path)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-    elif sys.version_info[0] == 3 and (sys.version_info[1] >= 3 or sys.version_info[1] <= 4):
-        from importlib.machinery import SourceFileLoader
-        module = SourceFileLoader(gtype, path).load_module()
-    elif sys.version_info[0] == 2:
-        import imp
-        module = imp.load_source(gtype, path)
+    # Get the basename of the file
+    basename = os.path.basename(path)
+    
+    # Determine the expected variable name based on the file suffix
+    if basename.endswith(DASHBOARD_SUFFIX):
+        expected_name = 'dashboard'
+    elif basename.endswith(ALERTGROUP_SUFFIX):
+        expected_name = 'alertgroup'
     else:
-        import importlib
-        module = importlib.load_source(gtype, path)
-
-    marker = object()
-    grafanalibtype = getattr(module, gtype, marker)
-    if grafanalibtype is marker:
-        raise DefinitionError(
-            "Definition {} does not define a variable '{}'".format(path, gtype))
-    return grafanalibtype
-
+        raise DefinitionError(f"File {path} does not end with {DASHBOARD_SUFFIX} or {ALERTGROUP_SUFFIX}")
+    
+    # Create a new namespace to execute the file in
+    namespace = {}
+    
+    # Execute the file in the namespace
+    try:
+        with open(path, 'r') as f:
+            code = compile(f.read(), path, 'exec')
+            exec(code, namespace)
+    except Exception as e:
+        raise DefinitionError(f"Error loading {path}: {e}")
+    
+    # Extract the expected variable
+    if expected_name not in namespace:
+        raise DefinitionError(f"No variable named '{expected_name}' in {path}")
+    
+    return namespace[expected_name]
 
 def run_script(f):
     sys.exit(f(sys.argv[1:]))
