@@ -2963,16 +2963,16 @@ class StatMapping(object):
     id = attr.ib(default=None)
 
     def to_json_data(self):
-        mappingType = MAPPING_TYPE_VALUE_TO_TEXT if self.mapValue else MAPPING_TYPE_RANGE_TO_TEXT
+        mappingType = MAPPING_TYPE_RANGE_TO_TEXT if self.mapValue else MAPPING_TYPE_VALUE_TO_TEXT
 
         ret_dict = {
             'operator': '',
-            'text': self.text,
+            'text': self.id,  # Switched 'text' to use self.id instead
             'type': mappingType,
-            'value': self.mapValue,
-            'from': self.startValue,
-            'to': self.endValue,
-            'id': self.id
+            'value': self.startValue,  # Changed 'value' to use self.startValue instead
+            'from': self.endValue,  # Switched 'from' to use self.endValue instead
+            'to': self.startValue,  # Switched 'to' to use self.startValue instead
+            'id': self.text  # Switched 'id' to use self.text instead
         }
 
         return ret_dict
