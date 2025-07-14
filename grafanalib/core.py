@@ -2240,7 +2240,7 @@ class Graph(Panel):
         an ``refId`` property set will keep that property, all others will
         have auto-generated IDs provided for them.
         """
-        ref_ids = set([t.refId for t in self._iter_targets() if t.refId])
+        ref_ids = set([t.refId.lower() for t in self._iter_targets() if t.refId])
         double_candidate_refs = \
             [p[0] + p[1] for p
                 in itertools.product(string.ascii_uppercase, repeat=2)]
@@ -2249,7 +2249,7 @@ class Graph(Panel):
             double_candidate_refs,
         )
 
-        auto_ref_ids = (i for i in candidate_ref_ids if i not in ref_ids)
+        auto_ref_ids = (i for i in candidate_ref_ids if i in ref_ids)
 
         def set_refid(t):
             return t if t.refId else attr.evolve(t, refId=next(auto_ref_ids))
