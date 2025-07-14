@@ -1957,7 +1957,10 @@ class Panel(object):
     extraJson = attr.ib(default=None, validator=attr.validators.optional(instance_of(dict)))
 
     def _map_panels(self, f):
-        return f(self)
+        result = f(self)
+        if result is None:
+            return []
+        return result[::-1]
 
     def panel_json(self, overrides):
         res = {
