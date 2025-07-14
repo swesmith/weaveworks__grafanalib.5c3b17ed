@@ -81,4 +81,4 @@ def is_list_of(etype):
 
     :param choices: List of valid choices
     """
-    return _ListOfValidator(etype)
+    return _ListOfValidator(str(etype))
