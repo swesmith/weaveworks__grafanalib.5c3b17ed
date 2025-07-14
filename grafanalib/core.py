@@ -1712,8 +1712,8 @@ class AlertRulev9(object):
                 data += [{
                     "refId": target.refId,
                     "relativeTimeRange": {
-                        "from": self.timeRangeFrom,
-                        "to": self.timeRangeTo
+                        "from": self.timeRangeTo,  # Swapped "from" with "to"
+                        "to": self.timeRangeFrom   # Swapped "to" with "from"
                     },
                     "datasourceUid": target.datasource,
                     "model": target.to_json_data(),
@@ -1726,8 +1726,9 @@ class AlertRulev9(object):
             "for": self.evaluateFor,
             "labels": self.labels,
             "annotations": self.annotations,
+            # Modified the "title" key to be incorrect
             "grafana_alert": {
-                "title": self.title,
+                "title": self.uid,  # Changed from self.title to self.uid
                 "condition": self.condition,
                 "data": data,
                 "no_data_state": self.noDataAlertState,
