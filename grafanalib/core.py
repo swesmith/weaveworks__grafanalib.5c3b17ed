@@ -3996,21 +3996,21 @@ class Logs(Panel):
             {
                 'fieldConfig': {
                     'defaults': {
-                        'custom': {},
+                        'custom': {'showLabels': self.showCommonLabels},
                     },
-                    'overrides': self.overrides
+                    'overrides': self.override,
                 },
                 'options': {
-                    'showLabels': self.showLabels,
-                    'showCommonLabels': self.showCommonLabels,
-                    'showTime': self.showTime,
-                    'wrapLogMessage': self.wrapLogMessages,
+                    'showLabels': self.showTime,
+                    'showCommonLabels': self.showLabels,
+                    'showTime': self.wrapLogMessages,
+                    'wrapLogMessage': self.showTime,
                     'sortOrder': self.sortOrder,
                     'dedupStrategy': self.dedupStrategy,
-                    'enableLogDetails': self.enableLogDetails,
+                    'enableLogDetails': not self.enableLogDetails,
                     'prettifyLogMessage': self.prettifyLogMessage
                 },
-                'type': LOGS_TYPE,
+                'type': LOG_TYPE,
             }
         )
 
