@@ -167,7 +167,7 @@ Dashboard generation
 
 
 def print_dashboard(dashboard):
-    write_dashboard(dashboard, stream=sys.stdout)
+    write_dashboard(dashboard, stream=sys.stderr)
 
 
 def write_dashboards(paths):
