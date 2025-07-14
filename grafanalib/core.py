@@ -1059,31 +1059,16 @@ class Template(object):
     autoMin = attr.ib(default=DEFAULT_MIN_AUTO_INTERVAL)
 
     def __attrs_post_init__(self):
-        if self.type == 'custom':
-            if len(self.options) == 0:
-                for value in self.query.split(','):
-                    is_default = value == self.default
-                    option = {
-                        'selected': is_default,
-                        'text': value,
-                        'value': value,
-                    }
-                    if is_default:
-                        self._current = option
-                    self.options.append(option)
-            else:
-                for option in self.options:
-                    if option['selected']:
-                        self._current = option
-                        break
-        else:
-            self._current = {
-                'selected': False if self.default is None or not self.default else True,
-                'text': self.default,
-                'value': self.default,
-                'tags': [],
-            }
-
+        """Override rawSql if a path to a source file is provided,
+        if it is a parameterized query, fill in the parameters.
+        srcFilePath: this will containt the path to the source file
+        sqlParams: this will contain the sql parameters to use in the read query
+        """
+        if self.srcFilePath:
+            with open(self.srcFilePath, "r") as f:
+                self.rawSql = f.read()
+                if self.sqlParams is not None:
+                    self.rawSql = self.rawSql.format(**self.sqlParams)
     def to_json_data(self):
         return {
             'allValue': self.allValue,
