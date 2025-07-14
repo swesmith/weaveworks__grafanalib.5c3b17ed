@@ -1855,13 +1855,21 @@ class Dashboard(object):
         return self._map_panels(set_id)
 
     def to_json_data(self):
-        if self.panels and self.rows:
-            print(
-                "Warning: You are using both panels and rows in this dashboard, please use one or the other. "
-                "Panels should be used in preference over rows, see example dashboard for help."
-            )
-        return {
-            '__inputs': self.inputs,
+        rows = []
+        for row in self.rows:
+            if hasattr(row, 'to_json_data'):
+                rows.append(row.to_json_data())
+            else:
+                rows.append(row)
+
+        panels = []
+        for panel in self.panels:
+            if hasattr(panel, 'to_json_data'):
+                panels.append(panel.to_json_data())
+            else:
+                panels.append(panel)
+
+        result = {
             'annotations': self.annotations,
             'description': self.description,
             'editable': self.editable,
@@ -1870,22 +1878,26 @@ class Dashboard(object):
             'hideControls': self.hideControls,
             'id': self.id,
             'links': self.links,
-            'panels': self.panels if not self.rows else [],
+            'panels': panels,
             'refresh': self.refresh,
-            'rows': self.rows,
+            'rows': rows,
             'schemaVersion': self.schemaVersion,
             'sharedCrosshair': self.sharedCrosshair,
             'style': self.style,
             'tags': self.tags,
             'templating': self.templating,
-            'title': self.title,
             'time': self.time,
             'timepicker': self.timePicker,
             'timezone': self.timezone,
+            'title': self.title,
             'version': self.version,
             'uid': self.uid,
         }
 
+        if self.inputs:
+            result['inputs'] = self.inputs
+
+        return result
 
 def _deep_update(base_dict, extra_dict):
     if extra_dict is None:
