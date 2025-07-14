@@ -67,14 +67,11 @@ def loader(path):
     else:
         import importlib
         module = importlib.load_source(gtype, path)
-
-    marker = object()
     grafanalibtype = getattr(module, gtype, marker)
     if grafanalibtype is marker:
         raise DefinitionError(
             "Definition {} does not define a variable '{}'".format(path, gtype))
     return grafanalibtype
-
 
 def run_script(f):
     sys.exit(f(sys.argv[1:]))
