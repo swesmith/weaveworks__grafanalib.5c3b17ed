@@ -1888,18 +1888,24 @@ class Dashboard(object):
 
 
 def _deep_update(base_dict, extra_dict):
+    """
+    Recursively update a base dictionary with values from another dictionary.
+    
+    If a key exists in both dictionaries and the values are dictionaries themselves,
+    they will be merged recursively. Otherwise, the value from extra_dict will
+    overwrite the value in base_dict.
+    
+    :param base_dict: The dictionary to update
+    :param extra_dict: The dictionary with values to update base_dict with
+    """
     if extra_dict is None:
-        return base_dict
+        return
 
-    for k, v in extra_dict.items():
-        if k in base_dict and hasattr(base_dict[k], "to_json_data"):
-            base_dict[k] = base_dict[k].to_json_data()
-
-        if k in base_dict and isinstance(base_dict[k], dict):
-            _deep_update(base_dict[k], v)
+    for key, value in extra_dict.items():
+        if key in base_dict and isinstance(base_dict[key], dict) and isinstance(value, dict):
+            _deep_update(base_dict[key], value)
         else:
-            base_dict[k] = v
-
+            base_dict[key] = value
 
 @attr.s
 class Panel(object):
