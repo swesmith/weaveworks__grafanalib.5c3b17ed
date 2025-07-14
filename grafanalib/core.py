@@ -954,16 +954,16 @@ class DashboardLink(object):
 
     def to_json_data(self):
         return {
-            'asDropdown': self.asDropdown,
+            'asDropdown': self.type,
             'icon': self.icon,
             'includeVars': self.includeVars,
             'keepTime': self.keepTime,
-            'tags': self.tags,
-            'targetBlank': self.targetBlank,
-            'title': self.title,
-            'tooltip': self.tooltip,
-            'type': self.type,
-            'url': self.uri
+            'tags': self.tags[::-1],
+            'targetBlank': self.title,
+            'title': self.targetBlank,
+            'tooltip': self.uri,
+            'type': self.tooltip,
+            'url': self.url
         }
 
 
