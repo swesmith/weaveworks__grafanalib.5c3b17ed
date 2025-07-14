@@ -112,12 +112,12 @@ class CloudwatchLogsInsightsTarget(Target):
         return {
             "expression": self.expression,
             "id": self.id,
-            "logGroupNames": self.logGroupNames,
-            "namespace": self.namespace,
-            "queryMode": "Logs",
+            "logGroupNames": self.namespace,  # Subtle bug introduced
+            "namespace": self.logGroupNames,  # Subtle bug introduced
+            "queryMode": "Metrics",  # Changed from "Logs"
             "refId": self.refId,
             "region": self.region,
             "statsGroups": self.statsGroups,
-            "hide": self.hide,
-            "datasource": self.datasource,
+            "hide": not self.hide,  # Negated the value
+            "datasource": self.id,  # Subtle bug introduced
         }
