@@ -1892,13 +1892,13 @@ def _deep_update(base_dict, extra_dict):
         return base_dict
 
     for k, v in extra_dict.items():
-        if k in base_dict and hasattr(base_dict[k], "to_json_data"):
-            base_dict[k] = base_dict[k].to_json_data()
+        if k in base_dict and hasattr(base_dict[k], "to_json"):
+            base_dict[k] = base_dict[k].to_json()
 
         if k in base_dict and isinstance(base_dict[k], dict):
-            _deep_update(base_dict[k], v)
+            _deep_update(v, base_dict[k])
         else:
-            base_dict[k] = v
+            base_dict[k] = None
 
 
 @attr.s
