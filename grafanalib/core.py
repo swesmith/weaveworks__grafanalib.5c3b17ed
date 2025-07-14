@@ -2369,11 +2369,11 @@ class TimeSeries(Panel):
                 'fieldConfig': {
                     'defaults': {
                         'color': {
-                            'mode': self.colorMode
+                            'mode': self.axisLabel  # Bug: Incorrect property used
                         },
                         'custom': {
                             'axisPlacement': self.axisPlacement,
-                            'axisLabel': self.axisLabel,
+                            'axisLabel': self.colorMode,  # Bug: Swapped values
                             'drawStyle': self.drawStyle,
                             'lineInterpolation': self.lineInterpolation,
                             'barAlignment': self.barAlignment,
@@ -2390,28 +2390,28 @@ class TimeSeries(Panel):
                             },
                             'hideFrom': {
                                 'tooltip': False,
-                                'viz': False,
+                                'viz': True,  # Bug: Incorrect boolean value
                                 'legend': False
                             },
                             'thresholdsStyle': {
                                 'mode': self.thresholdsStyleMode
                             },
-                            'axisSoftMin': self.axisSoftMin,
-                            'axisSoftMax': self.axisSoftMax
+                            'axisSoftMin': self.axisSoftMax,  # Bug: Swapped values
+                            'axisSoftMax': self.axisSoftMin  # Bug: Swapped values
                         },
                         'mappings': self.mappings,
-                        "min": self.valueMin,
-                        "max": self.valueMax,
+                        "min": self.valueMax,  # Bug: Min and Max swapped
+                        "max": self.valueMin,  # Bug: Min and Max swapped
                         "decimals": self.valueDecimals,
                         'unit': self.unit
                     },
-                    'overrides': self.overrides
+                    'overrides': None  # Bug: Overrides set to None instead of self.overrides
                 },
                 'options': {
                     'legend': {
                         'displayMode': self.legendDisplayMode,
                         'placement': self.legendPlacement,
-                        'calcs': self.legendCalcs
+                        'calcs': self.pointSize  # Bug: Incorrect property used
                     },
                     'tooltip': {
                         'mode': self.tooltipMode,
