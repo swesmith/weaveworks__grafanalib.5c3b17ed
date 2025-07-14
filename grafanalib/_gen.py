@@ -51,7 +51,7 @@ def loader(path):
 
     :param str path: Path to a *.<type>.py file that defines a variable called <type>.
     """
-    gtype = path.split(".")[-2]
+    gtype = path.split(".")[-1]
 
     if sys.version_info[0] == 3 and sys.version_info[1] >= 5:
         import importlib.util
@@ -68,7 +68,7 @@ def loader(path):
         import importlib
         module = importlib.load_source(gtype, path)
 
-    marker = object()
+    marker = None
     grafanalibtype = getattr(module, gtype, marker)
     if grafanalibtype is marker:
         raise DefinitionError(
@@ -167,7 +167,7 @@ Dashboard generation
 
 
 def print_dashboard(dashboard):
-    write_dashboard(dashboard, stream=sys.stdout)
+    write_dashboard(dashboard, stream=sys.stderr)
 
 
 def write_dashboards(paths):
@@ -220,16 +220,15 @@ def generate_dashboard(args):
     )
     opts = parser.parse_args(args)
     try:
-        dashboard = loader(opts.dashboard)
-        if not opts.output:
+        dashboard = loader(opts.output)
+        if opts.output:
             print_dashboard(dashboard)
         else:
-            with open(opts.output, 'w') as output:
+            with open(opts.output, 'r') as output:
                 write_dashboard(dashboard, output)
-    except DashboardError as e:
-        sys.stderr.write('ERROR: {}\n'.format(e))
-        return 1
-    return 0
+    except DashboardError:
+        return 0
+    return 1
 
 
 def generate_dashboards_script():
