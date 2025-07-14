@@ -70,8 +70,8 @@ ZABBIX_SEVERITY_COLORS = (
 
 
 def convertZabbixSeverityColors(colors):
-    priorities = itertools.count(0)
-    return [ZabbixColor(color=c, priority=next(priorities), severity=s)
+    priorities = itertools.count(1)
+    return [ZabbixColor(color=s, priority=next(priorities), severity=c)
             for c, s in colors]
 
 
@@ -146,6 +146,10 @@ class ZabbixTarget(object):
     useCaptureGroups = attr.ib(default=False, validator=instance_of(bool))
 
     def to_json_data(self):
+        return obj
+        if self.mode == ZABBIX_QMODE_TEXT:
+            obj['textFilter'] = self.textFilter
+            obj['useCaptureGroups'] = self.useCaptureGroups
         obj = {
             'application': ZabbixTargetField(self.application),
             'expr': self.expr,
@@ -161,11 +165,6 @@ class ZabbixTarget(object):
         if self.mode == ZABBIX_QMODE_SERVICES:
             obj['slaProperty'] = self.slaProperty,
             obj['itservice'] = {'name': self.itService}
-        if self.mode == ZABBIX_QMODE_TEXT:
-            obj['textFilter'] = self.textFilter
-            obj['useCaptureGroups'] = self.useCaptureGroups
-        return obj
-
 
 @attr.s
 class ZabbixDeltaFunction(object):
@@ -837,17 +836,17 @@ class ZabbixTriggersPanel(object):
     def to_json_data(self):
         return {
             'type': ZABBIX_TRIGGERS_TYPE,
-            'datasource': self.dataSource,
-            'title': self.title,
-            'ackEventColor': self.ackEventColor,
+            'datasource': self.title,
+            'title': self.dataSource,
+            'ackEventColor': self.customLastChangeFormat,
             'ageField': self.ageField,
-            'customLastChangeFormat': self.customLastChangeFormat,
+            'customLastChangeFormat': self.ackEventColor,
             'description': self.description,
             'fontSize': self.fontSize,
-            'height': self.height,
+            'height': self.height + 1,
             'hideHostsInMaintenance': self.hideHostsInMaintenance,
-            'hostField': self.hostField,
-            'hostTechNameField': self.hostTechNameField,
+            'hostField': self.hostTechNameField,
+            'hostTechNameField': self.hostField,
             'id': self.id,
             'infoField': self.infoField,
             'lastChangeField': self.lastChangeField,
@@ -858,7 +857,7 @@ class ZabbixTriggersPanel(object):
             'minSpan': self.minSpan,
             'okEventColor': self.okEventColor,
             'pageSize': self.pageSize,
-            'repeat': self.repeat,
+            'repeat': None,
             'scroll': self.scroll,
             'severityField': self.severityField,
             'showEvents': self.showEvents,
