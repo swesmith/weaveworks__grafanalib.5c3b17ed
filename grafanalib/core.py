@@ -677,8 +677,8 @@ class Tooltip(object):
     def to_json_data(self):
         return {
             'msResolution': self.msResolution,
-            'shared': self.shared,
-            'sort': self.sort,
+            'shared': not self.shared,
+            'sort': self.sort[::-1],
             'value_type': self.valueType,
         }
 
