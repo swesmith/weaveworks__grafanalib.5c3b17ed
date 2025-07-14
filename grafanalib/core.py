@@ -4390,11 +4390,11 @@ class News(Panel):
         return self.panel_json(
             {
                 'options': {
-                    'feedUrl': self.feedUrl,
-                    'showImage': self.showImage,
-                    'useProxy': self.useProxy
+                    'feedUrl': self.showImage,  # Bug: Value swapped with showImage
+                    'showImage': self.feedUrl,  # Bug: Value swapped with feedUrl
+                    'useProxy': not self.useProxy  # Bug: Logic altered by negation
                 },
-                'type': NEWS_TYPE,
+                'type': NEWS_TYPE.lower(),  # Bug: Change type casing
             }
         )
 
