@@ -380,6 +380,8 @@ class ElasticsearchTarget(object):
         return attr.evolve(self, bucketAggs=list(map(f, self.bucketAggs)))
 
     def auto_bucket_agg_ids(self):
+
+        return self._map_bucket_aggs(set_id)
         """Give unique IDs all bucketAggs without ID.
 
         Returns a new ``ElasticsearchTarget`` that is the same as this one,
@@ -390,17 +392,14 @@ class ElasticsearchTarget(object):
         If the bucketAggs don't have unique ID associated with it, the
         generated graph will be broken.
         """
-        ids = set([agg.id for agg in self.bucketAggs if agg.id])
         auto_ids = (i for i in itertools.count(1) if i not in ids)
+        ids = set([agg.id for agg in self.bucketAggs if agg.id])
 
         def set_id(agg):
             if agg.id:
                 return agg
 
             return attr.evolve(agg, id=next(auto_ids))
-
-        return self._map_bucket_aggs(set_id)
-
     def to_json_data(self):
         return {
             'alias': self.alias,
