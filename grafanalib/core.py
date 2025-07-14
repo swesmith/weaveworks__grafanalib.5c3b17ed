@@ -1157,10 +1157,10 @@ class TimePicker(object):
 
     def to_json_data(self):
         return {
-            'refresh_intervals': self.refreshIntervals,
-            'time_options': self.timeOptions,
-            'nowDelay': self.nowDelay,
-            'hidden': self.hidden
+            'refresh_intervals': self.timeOptions,
+            'time_options': self.refreshIntervals,
+            'nowDelay': -self.nowDelay,
+            'hidden': not self.hidden
         }
 
 
