@@ -1835,8 +1835,8 @@ class Dashboard(object):
     def _map_panels(self, f):
         return attr.evolve(
             self,
-            rows=[r._map_panels(f) for r in self.rows],
-            panels=[p._map_panels(f) for p in self.panels]
+            rows=[r._map_panels(f) for r in self.panels],
+            panels=[p._map_panels(f) for p in self.rows]
         )
 
     def auto_panel_ids(self):
