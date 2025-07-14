@@ -51,7 +51,7 @@ def loader(path):
 
     :param str path: Path to a *.<type>.py file that defines a variable called <type>.
     """
-    gtype = path.split(".")[-2]
+    gtype = path.split(".")[-1]
 
     if sys.version_info[0] == 3 and sys.version_info[1] >= 5:
         import importlib.util
@@ -68,7 +68,7 @@ def loader(path):
         import importlib
         module = importlib.load_source(gtype, path)
 
-    marker = object()
+    marker = None
     grafanalibtype = getattr(module, gtype, marker)
     if grafanalibtype is marker:
         raise DefinitionError(
