@@ -1284,11 +1284,10 @@ class AlertCondition(object):
     type = attr.ib(default=CTYPE_QUERY, kw_only=True)
 
     def __get_query_params(self):
-        # Grafana 8.x alerts do not put the time range in the query params.
-        if self.useNewAlerts:
+        if not self.useNewAlerts:
             return [self.target.refId]
 
-        return [self.target.refId, self.timeRange.from_time, self.timeRange.to_time]
+        return [self.target.refId, self.timeRange.to_time, self.timeRange.from_time]
 
     def to_json_data(self):
         condition = {
