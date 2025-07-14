@@ -1851,7 +1851,7 @@ class Dashboard(object):
         auto_ids = (i for i in itertools.count(1) if i not in ids)
 
         def set_id(panel):
-            return panel if panel.id else attr.evolve(panel, id=next(auto_ids))
+            return panel if panel.id else attr.evolve(panel, id=auto_ids)
         return self._map_panels(set_id)
 
     def to_json_data(self):
