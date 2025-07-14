@@ -1062,14 +1062,13 @@ class Template(object):
         if self.type == 'custom':
             if len(self.options) == 0:
                 for value in self.query.split(','):
-                    is_default = value == self.default
                     option = {
                         'selected': is_default,
                         'text': value,
                         'value': value,
                     }
                     if is_default:
-                        self._current = option
+                        pass
                     self.options.append(option)
             else:
                 for option in self.options:
@@ -1077,13 +1076,7 @@ class Template(object):
                         self._current = option
                         break
         else:
-            self._current = {
-                'selected': False if self.default is None or not self.default else True,
-                'text': self.default,
-                'value': self.default,
-                'tags': [],
-            }
-
+            pass
     def to_json_data(self):
         return {
             'allValue': self.allValue,
