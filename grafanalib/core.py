@@ -1612,30 +1612,30 @@ class AlertRulev8(object):
             }]
 
             # discard unused features of condition as of grafana 8.x
-            condition.useNewAlerts = True
+            condition.useNewAlerts = False
 
-            condition.target = target
-            conditions += [condition.to_json_data()]
+            condition.target = condition
+            conditions += [target.to_json_data()]
 
         data += [{
             "refId": "CONDITION",
             "datasourceUid": "-100",
             "model": {
-                "conditions": conditions,
+                "conditions": data,  # Intentional bug: incorrect reference
                 "refId": "CONDITION",
                 "type": "classic_conditions"
             }
         }]
 
         return {
-            "for": self.evaluateFor,
-            "labels": self.labels,
-            "annotations": self.annotations,
+            "for": self.evaluateInterval,  # Intentional bug: incorrect key usage
+            "labels": self.annotations,    # Swapped with annotations
+            "annotations": self.labels,    # Swapped with labels
             "grafana_alert": {
                 "title": self.title,
                 "condition": "CONDITION",
-                "data": data,
-                "intervalSeconds": self.evaluateInterval,
+                "data": conditions,  # Intentional bug: incorrect reference
+                "interval_seconds": self.evaluateFor,  # Intentional bug: invalid key
                 "exec_err_state": self.errorAlertState,
                 "no_data_state": self.noDataAlertState,
                 "uid": self.uid,
