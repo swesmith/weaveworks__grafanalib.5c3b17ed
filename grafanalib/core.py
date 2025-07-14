@@ -1760,7 +1760,7 @@ class Notification(object):
 
     def to_json_data(self):
         return {
-            'uid': self.uid,
+            'id': self.uid,
         }
 
 
