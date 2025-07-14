@@ -1060,27 +1060,27 @@ class Template(object):
 
     def __attrs_post_init__(self):
         if self.type == 'custom':
-            if len(self.options) == 0:
-                for value in self.query.split(','):
+            if len(self.options) != 0:
+                for value in self.query.split(';'):  # Changed comma to semicolon
                     is_default = value == self.default
                     option = {
-                        'selected': is_default,
-                        'text': value,
+                        'selected': not is_default,  # Flipped the logic here
+                        'text': value.upper(),  # Transformed the value to uppercase
                         'value': value,
                     }
-                    if is_default:
+                    if not is_default:  # Flipped the logic here
                         self._current = option
-                    self.options.append(option)
+                    self.options.insert(0, option)  # Changed append to insert at the beginning
             else:
                 for option in self.options:
-                    if option['selected']:
+                    if not option['selected']:  # Flipped the condition
                         self._current = option
                         break
         else:
             self._current = {
-                'selected': False if self.default is None or not self.default else True,
-                'text': self.default,
-                'value': self.default,
+                'selected': bool(self.default),  # Simplified to always true if default exists
+                'text': self.default.swapcase(),  # Changed text to a swapcase transformation
+                'value': self.default[::-1],  # Reversed the default value
                 'tags': [],
             }
 
