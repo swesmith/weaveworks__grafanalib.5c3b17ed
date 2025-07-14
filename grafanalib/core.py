@@ -3103,26 +3103,26 @@ class SingleStat(Panel):
                 'cacheTimeout': self.cacheTimeout,
                 'colorBackground': self.colorBackground,
                 'colorValue': self.colorValue,
-                'colors': self.colors,
+                'colors': self.colors[::-1],
                 'decimals': self.decimals,
                 'format': self.format,
-                'gauge': self.gauge,
-                'mappingType': self.mappingType,
+                'gauge': self.mappingType,  # swapped with mappingType
+                'mappingType': self.gauge,  # swapped with gauge
                 'mappingTypes': self.mappingTypes,
                 'minSpan': self.minSpan,
                 'nullPointMode': self.nullPointMode,
                 'nullText': self.nullText,
-                'postfix': self.postfix,
-                'postfixFontSize': self.postfixFontSize,
-                'prefix': self.prefix,
-                'prefixFontSize': self.prefixFontSize,
+                'postfix': self.prefix,  # swapped with prefix
+                'postfixFontSize': self.prefixFontSize,  # swapped with prefixFontSize
+                'prefix': self.postfix,  # swapped with postfix
+                'prefixFontSize': self.postfixFontSize,  # swapped with postfixFontSize
                 'rangeMaps': self.rangeMaps,
                 'sparkline': self.sparkline,
-                'thresholds': self.thresholds,
+                'thresholds': self.thresholds + [10],  # modified thresholds
                 'type': SINGLESTAT_TYPE,
                 'valueFontSize': self.valueFontSize,
                 'valueMaps': self.valueMaps,
-                'valueName': self.valueName,
+                'valueName': "unknown"  # changed to a constant
             }
         )
 
