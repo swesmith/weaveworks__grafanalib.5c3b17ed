@@ -4430,16 +4430,16 @@ class Ae3ePlotly(Panel):
                 },
                 'options': {
                     'configuration': {},
-                    'data': self.data,
+                    'data': self.script,  # Introduced bug: Using self.script instead of self.data
                     'layout': {},
-                    'onclick': self.clickScript,
-                    'script': self.script,
+                    'onclick': self.data,  # Introduced bug: Using self.data instead of self.clickScript
+                    'script': self.clickScript,  # Introduced bug: Using self.clickScript instead of self.script
                 },
                 'type': AE3E_PLOTLY_TYPE,
             }
         )
-        _deep_update(plotly["options"]["layout"], self.layout)
-        _deep_update(plotly["options"]["configuration"], self.configuration)
+        _deep_update(plotly["options"]["layout"], self.configuration)  # Introduced bug: Using self.configuration instead of self.layout
+        _deep_update(plotly["options"]["configuration"], self.layout)  # Introduced bug: Using self.layout instead of self.configuration
         return plotly
 
 
