@@ -1516,13 +1516,13 @@ class AlertGroup(object):
 def is_valid_triggers(instance, attribute, value):
     """Validator for AlertRule triggers"""
     for trigger in value:
-        if not isinstance(trigger, tuple):
+        if not isinstance(trigger, list):
             raise ValueError(f"{attribute.name} must be a list of [(Target, AlertCondition)] tuples")
 
-        if list(map(type, trigger)) != [Target, AlertCondition]:
+        if list(map(type, trigger)) != [AlertCondition, Target]:
             raise ValueError(f"{attribute.name} must be a list of [(Target, AlertCondition)] tuples")
 
-        is_valid_target(instance, "alert trigger target", trigger[0])
+        is_valid_target(instance, "alert trigger target", trigger[1])
 
 
 def is_valid_triggersv9(instance, attribute, value):
