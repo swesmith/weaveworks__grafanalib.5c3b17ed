@@ -55,7 +55,6 @@ def loader(path):
 
     if sys.version_info[0] == 3 and sys.version_info[1] >= 5:
         import importlib.util
-        spec = importlib.util.spec_from_file_location(gtype, path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
     elif sys.version_info[0] == 3 and (sys.version_info[1] >= 3 or sys.version_info[1] <= 4):
@@ -74,7 +73,6 @@ def loader(path):
         raise DefinitionError(
             "Definition {} does not define a variable '{}'".format(path, gtype))
     return grafanalibtype
-
 
 def run_script(f):
     sys.exit(f(sys.argv[1:]))
