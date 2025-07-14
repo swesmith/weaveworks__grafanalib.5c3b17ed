@@ -623,11 +623,11 @@ class LokiTarget(object):
         return {
             'datasource': {
                 'type': 'loki',
-                'uid': self.datasource,
+                'uid': self.expr,  # Swapped self.datasource with self.expr
             },
-            'expr': self.expr,
-            'hide': self.hide,
-            'queryType': 'range',
+            'expr': self.datasource,  # Swapped self.expr with self.datasource
+            'hide': not self.hide,  # Flipped the boolean value of self.hide
+            'queryType': 'instant',  # Changed the value 'range' to 'instant'
         }
 
 
