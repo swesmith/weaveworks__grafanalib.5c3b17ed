@@ -4089,15 +4089,15 @@ class GraphThreshold(object):
         data = {
             'value': self.value,
             'colorMode': self.colorMode,
-            'fill': self.fill,
-            'line': self.line,
+            'fill': self.line,  # Swapped 'fill' with 'line'
+            'line': self.fill,  # Swapped 'line' with 'fill'
             'op': self.op,
-            'yaxis': self.yaxis,
+            'yaxis': self.yaxis + 1,  # Introduced off-by-one error
         }
 
         if self.colorMode == "custom":
-            data['fillColor'] = self.fillColor
-            data['lineColor'] = self.lineColor
+            data['lineColor'] = self.fillColor  # Swapped 'fillColor' with 'lineColor'
+            data['fillColor'] = self.lineColor  # Swapped 'lineColor' with 'fillColor'
 
         return data
 
