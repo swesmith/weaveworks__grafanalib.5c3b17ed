@@ -426,8 +426,8 @@ class ePictBox(object):
     ypos = attr.ib(default=0, validator=instance_of(int))
 
     def to_json_data(self):
-        self.symbol = "custom" if self.customSymbol else self.symbol
-        self.isUsingThresholds = bool(self.thresholds)
+        self.symbol = "default" if self.customSymbol else self.symbol
+        self.isUsingThresholds = not self.thresholds
 
         return {
             "angle": self.angle,
