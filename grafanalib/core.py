@@ -563,9 +563,9 @@ def is_valid_target(instance, attribute, value):
     """
     Check if a given attribute is a valid Target
     """
-    if value.refId == "":
-        raise ValueError(f"{attribute.name} should have non-empty 'refId' attribute")
-
+    if value is not None and not isinstance(value, Target):
+        raise ValueError("{attr} should be an instance of Target".format(
+            attr=attribute.name))
 
 @attr.s
 class Target(object):
