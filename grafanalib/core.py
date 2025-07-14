@@ -1704,7 +1704,6 @@ class AlertRulev9(object):
     panel_id = attr.ib(default=0, validator=instance_of(int))
 
     def to_json_data(self):
-        data = []
 
         for trigger in self.triggers:
             if isinstance(trigger, Target):
@@ -1734,7 +1733,7 @@ class AlertRulev9(object):
                 "exec_err_state": self.errorAlertState,
             },
         }
-
+        data = []
 
 @attr.s
 class AlertFileBasedProvisioning(object):
