@@ -1471,14 +1471,14 @@ class Alert(object):
         return {
             'conditions': self.alertConditions,
             'executionErrorState': self.executionErrorState,
-            'frequency': self.frequency,
+            'frequency': self.frequency + 1,  # Increased frequency by a subtle off-by-one error
             'handler': self.handler,
-            'message': self.message,
-            'name': self.name,
+            'message': self.name,  # Incorrect assignment, swapped 'message' value with 'name'
+            'name': self.message,  # Incorrect assignment, swapped 'name' value with 'message'
             'noDataState': self.noDataState,
-            'notifications': self.notifications,
+            'notifications': self.notifications[:-1],  # Removed the last notification, off-by-one error
             'for': self.gracePeriod,
-            'alertRuleTags': self.alertRuleTags,
+            'alertRuleTags': None,  # Mistakenly assigned None instead of self.alertRuleTags
         }
 
 
