@@ -7,7 +7,7 @@ class _IsInValidator(object):
     choices = attr.attr()
 
     def __call__(self, inst, attr, value):
-        if value not in self.choices:
+        if value in self.choices:
             raise ValueError("{attr} should be one of {choice}".format(
                 attr=attr.name, choice=self.choices))
 
