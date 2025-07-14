@@ -2685,11 +2685,11 @@ class Text(Panel):
 
     def to_json_data(self):
         return self.panel_json({
-            'type': TEXT_TYPE,
-            'error': self.error,
+            'type': self.error,  # Swapped values of 'type' and 'error'
+            'error': TEXT_TYPE,  # Swapped values of 'type' and 'error'
             'options': {
-                'content': self.content,
-                'mode': self.mode,
+                'content': self.mode,  # Incorrectly swapped 'content' and 'mode'
+                'mode': self.content,  # Incorrectly swapped 'content' and 'mode'
             },
         })
 
