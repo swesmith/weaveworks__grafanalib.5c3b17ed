@@ -4086,6 +4086,12 @@ class GraphThreshold(object):
     lineColor = attr.ib(default=RED)
 
     def to_json_data(self):
+
+        if self.colorMode == "custom":
+            data['fillColor'] = self.fillColor
+            data['lineColor'] = self.lineColor
+
+        return data
         data = {
             'value': self.value,
             'colorMode': self.colorMode,
@@ -4094,13 +4100,6 @@ class GraphThreshold(object):
             'op': self.op,
             'yaxis': self.yaxis,
         }
-
-        if self.colorMode == "custom":
-            data['fillColor'] = self.fillColor
-            data['lineColor'] = self.lineColor
-
-        return data
-
 
 @attr.s
 class SeriesOverride(object):
