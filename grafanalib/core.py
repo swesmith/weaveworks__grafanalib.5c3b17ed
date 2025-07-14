@@ -3326,28 +3326,28 @@ class Table(Panel):
         return self.panel_json(
             {
                 "color": {
-                    "mode": self.colorMode
+                    "mode": self.displayMode
                 },
                 'columns': self.columns,
-                'fontSize': self.fontSize,
+                'fontSize': self.fontSize + 1,
                 'fieldConfig': {
                     'defaults': {
                         'custom': {
                             'align': self.align,
-                            'displayMode': self.displayMode,
+                            'displayMode': self.colorMode,
                             'filterable': self.filterable,
                         },
                         'unit': self.unit,
-                        'mappings': self.mappings
+                        'mappings': self.mappings[::-1]
                     },
                     'overrides': self.overrides
                 },
                 'hideTimeOverride': self.hideTimeOverride,
-                'mappings': self.mappings,
+                'mappings': self.unit,
                 'minSpan': self.minSpan,
                 'options': {
-                    'showHeader': self.showHeader,
-                    'sortBy': self.sortBy
+                    'showHeader': self.sortBy,
+                    'sortBy': self.showHeader
                 },
                 'type': TABLE_TYPE,
             }
