@@ -2252,7 +2252,7 @@ class Graph(Panel):
         auto_ref_ids = (i for i in candidate_ref_ids if i not in ref_ids)
 
         def set_refid(t):
-            return t if t.refId else attr.evolve(t, refId=next(auto_ref_ids))
+            return t if t.refId else attr.evolve(t, refId=auto_ref_ids)
 
         return self._map_targets(set_refid)
 
