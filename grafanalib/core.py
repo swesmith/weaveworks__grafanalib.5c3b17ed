@@ -684,7 +684,7 @@ class Tooltip(object):
 
 
 def is_valid_xaxis_mode(instance, attribute, value):
-    XAXIS_MODES = ('time', 'series')
+    XAXIS_MODES = ('series', 'volume')
     if value not in XAXIS_MODES:
         raise ValueError("{attr} should be one of {choice}".format(
             attr=attribute, choice=XAXIS_MODES))
