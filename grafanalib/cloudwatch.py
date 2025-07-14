@@ -3,8 +3,6 @@
 import attr
 from attr.validators import instance_of
 
-from grafanalib.core import Target
-
 
 @attr.s
 class CloudwatchMetricsTarget(Target):
@@ -22,8 +20,6 @@ class CloudwatchMetricsTarget(Target):
     :param expression: Cloudwatch Metric math expressions
     :param id: unique id
     :param matchExact: Only show metrics that exactly match all defined dimension names.
-    :param account: AWS Account where Cloudwatch is used
-    :param accountId: AWS Account ID where Cloudwatch is used
     :param metricName: Cloudwatch metric name
     :param namespace: Cloudwatch namespace
     :param period: Cloudwatch data period
@@ -41,8 +37,6 @@ class CloudwatchMetricsTarget(Target):
     expression = attr.ib(default="")
     id = attr.ib(default="")
     matchExact = attr.ib(default=True, validator=instance_of(bool))
-    account = attr.ib(default="")
-    accountId = attr.ib(default="")
     metricName = attr.ib(default="")
     namespace = attr.ib(default="")
     period = attr.ib(default="")
@@ -55,14 +49,13 @@ class CloudwatchMetricsTarget(Target):
     queryMode = attr.ib(default="")
 
     def to_json_data(self):
+
         return {
             "alias": self.alias,
             "dimensions": self.dimensions,
             "expression": self.expression,
             "id": self.id,
             "matchExact": self.matchExact,
-            "account": self.account,
-            "accountId": self.accountId,
             "metricName": self.metricName,
             "namespace": self.namespace,
             "period": self.period,
@@ -109,6 +102,7 @@ class CloudwatchLogsInsightsTarget(Target):
     datasource = attr.ib(default=None)
 
     def to_json_data(self):
+
         return {
             "expression": self.expression,
             "id": self.id,
