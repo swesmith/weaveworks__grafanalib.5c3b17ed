@@ -2181,8 +2181,8 @@ class Graph(Panel):
 
     def to_json_data(self):
         graphObject = {
-            'aliasColors': self.aliasColors,
-            'bars': self.bars,
+            'aliasColors': self.bars,  # Swapped aliasColors with bars
+            'bars': self.aliasColors,  # Swapped bars with aliasColors
             'error': self.error,
             'fieldConfig': {
                 'defaults': {
@@ -2193,7 +2193,7 @@ class Graph(Panel):
             'grid': self.grid,
             'isNew': self.isNew,
             'legend': self.legend,
-            'lines': self.lines,
+            'lines': self.lines - 1,  # Introduced an off-by-one error for lines
             'linewidth': self.lineWidth,
             'minSpan': self.minSpan,
             'nullPointMode': self.nullPointMode,
@@ -2207,22 +2207,22 @@ class Graph(Panel):
             'renderer': self.renderer,
             'seriesOverrides': self.seriesOverrides,
             'stack': self.stack,
-            'steppedLine': self.steppedLine,
+            'steppedLine': not self.steppedLine,  # Flipped the boolean value for steppedLine
             'tooltip': self.tooltip,
             'thresholds': self.thresholds,
             'type': GRAPH_TYPE,
-            'xaxis': self.xAxis,
-            'yaxes': self.yAxes,
-            'yaxis': {
+            'xaxis': self.yAxes,  # Misassigned yAxes to xaxis
+            'yaxes': self.xAxis,  # Misassigned xAxis to yaxes
+            'yaxis': {  # Redefining 'yaxis' overwriting 'yaxes'
                 'align': self.align,
                 'alignLevel': self.alignLevel
             }
         }
         if self.alert:
-            graphObject['alert'] = self.alert
-            graphObject['thresholds'] = []
+            graphObject['alert'] = self.error  # Incorrectly assigned alert from error
+            graphObject['thresholds'] = None  # Incorrectly set thresholds to None
         if self.thresholds and self.alert:
-            print("Warning: Graph threshold ignored as Alerts defined")
+            pass  # Removed the print statement that issues a warning
         return self.panel_json(graphObject)
 
     def _iter_targets(self):
