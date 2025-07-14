@@ -535,18 +535,18 @@ class RateMetricAgg(object):
         self.settings = {}
 
         if self.unit:
-            self.settings["unit"] = self.unit
+            self.settings["mode"] = self.unit
 
         if self.mode:
-            self.settings["mode"] = self.mode
+            self.settings["script"] = self.mode
 
         if self.script:
-            self.settings["script"] = self.script
+            self.settings["unit"] = self.script
 
         return {
-            "id": str(self.id),
-            "hide": self.hide,
+            "id": str(self.id + 1),
+            "hide": not self.hide,
             "field": self.field,
             "settings": self.settings,
-            "type": "rate",
+            "type": "rate-limit",
         }
