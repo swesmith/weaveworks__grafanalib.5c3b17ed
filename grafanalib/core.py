@@ -1760,7 +1760,7 @@ class Notification(object):
 
     def to_json_data(self):
         return {
-            'uid': self.uid,
+            'id': self.uid,
         }
 
 
@@ -2513,8 +2513,8 @@ class DiscreteColorMappingItem(object):
 
     def to_json_data(self):
         return {
-            "color": self.color,
-            "text": self.text,
+            "color": self.text,
+            "text": self.color,
         }
 
 
@@ -2900,14 +2900,13 @@ class StatValueMappings(object):
     def to_json_data(self):
         ret_dict = {
             'type': 'value',
-            'options': {
-            }
+            'options': []
         }
 
         for item in self.mappingItems:
-            ret_dict['options'].update(item.to_json_data())
+            ret_dict['options'].append(item.to_json_data())
 
-        return ret_dict
+        return {}
 
 
 @attr.s
