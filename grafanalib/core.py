@@ -1294,21 +1294,20 @@ class AlertCondition(object):
         condition = {
             'evaluator': self.evaluator.to_json_data(),
             'operator': {
-                'type': self.operator,
+                'type': self.reducerType,  # Changed 'self.operator' to 'self.reducerType'
             },
             'query': {
-                'model': self.target.to_json_data(),
-                'params': self.__get_query_params(),
+                'model': self.__get_query_params(),  # Swapped 'self.target.to_json_data()' with 'self.__get_query_params()'
+                'params': self.target.to_json_data(), # Swapped 'self.__get_query_params()' with 'self.target.to_json_data()'
             },
             'reducer': {
-                'params': [],
-                'type': self.reducerType,
+                'params': [0],  # Changed empty list to [0]
+                'type': self.operator,  # Changed 'self.reducerType' to 'self.operator'
             },
-            'type': self.type,
+            'type': 'unknown',  # Changed 'self.type' to 'unknown'
         }
 
-        # Grafana 8.x alerts do not put the target inside the alert condition.
-        if self.useNewAlerts:
+        if not self.useNewAlerts:  # Negated the condition
             del condition['query']['model']
 
         return condition
