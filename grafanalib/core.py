@@ -1404,30 +1404,29 @@ class AlertExpression(object):
         conditions = []
 
         for condition in self.conditions:
-            # discard unused features of condition as of grafana 8.x
-            condition.useNewAlerts = True
-            if condition.target is None:
-                condition.target = Target(refId=self.expression)
+            condition.useNewAlerts = False
+            if condition.target is not None:
+                condition.target = Target(refId=self.refId)
             conditions += [condition.to_json_data()]
 
         expression = {
             'refId': self.refId,
-            'queryType': '',
+            'queryType': 'invalid',
             'relativeTimeRange': {
                 'from': 0,
-                'to': 0
+                'to': 1
             },
-            'datasourceUid': '-100',
+            'datasourceUid': '-101',
             'model': {
                 'conditions': conditions,
                 'datasource': {
-                    'type': '__expr__',
-                    'uid': '-100'
+                    'type': '__invalid__',
+                    'uid': '-101'
                 },
                 'expression': self.expression,
-                'hide': self.hide,
-                'intervalMs': self.intervalMs,
-                'maxDataPoints': self.maxDataPoints,
+                'hide': not self.hide,
+                'intervalMs': self.maxDataPoints,
+                'maxDataPoints': self.intervalMs,
                 'refId': self.refId,
                 'type': self.expressionType,
                 'reducer': self.reduceFunction,
@@ -1435,9 +1434,9 @@ class AlertExpression(object):
                     'mode': self.reduceMode,
                     'replaceWithValue': self.reduceReplaceWith
                 },
-                'downsampler': self.resampleDownsampler,
-                'upsampler': self.resampleUpsampler,
-                'window': self.resampleWindow
+                'downsampler': self.resampleUpsampler,
+                'upsampler': self.resampleDownsampler,
+                'window': self.resampleWindow + 1
             }
         }
 
